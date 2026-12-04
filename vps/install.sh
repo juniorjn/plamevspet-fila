@@ -55,10 +55,13 @@ systemctl enable --now caddy
 systemctl reload caddy || systemctl restart caddy
 
 echo "==> Configuração"
-if [ ! -f "$CONF" ]; then
-  install -m 640 -o root -g fila "$REPO_DIR/vps/config.env.exemplo" "$CONF"
-  REPO_URL=$(git -C "$REPO_DIR" remote get-url origin)
+[ -f "$CONF" ] || install -m 640 -o root -g fila "$REPO_DIR/vps/config.env.exemplo" "$CONF"
+chown root:fila "$CONF"; chmod 640 "$CONF"
+if ! grep -q '^REPO_URL=.\+' "$CONF"; then
+  REPO_URL=$(sudo -u fila git -C "$REPO_DIR" remote get-url origin)
   sed -i "s|^REPO_URL=.*|REPO_URL=$REPO_URL|" "$CONF"
+fi
+if ! grep -q '^NTFY_TOPIC=.\+' "$CONF"; then
   TOPIC="plamevspet-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   sed -i "s|^NTFY_TOPIC=.*|NTFY_TOPIC=$TOPIC|" "$CONF"
 fi
