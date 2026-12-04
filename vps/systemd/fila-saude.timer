@@ -1,0 +1,9 @@
+[Unit]
+Description=Verificação diária do publicador, às 8h
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

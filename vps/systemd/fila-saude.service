@@ -1,0 +1,15 @@
+[Unit]
+Description=Verificação diária do publicador @plamevspet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fila
+Group=fila
+EnvironmentFile=/etc/fila/config.env
+ExecStart=/usr/bin/python3 /opt/fila/repo/vps/fila.py saude
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/fila /srv/fila /var/lib/fila
+PrivateTmp=true

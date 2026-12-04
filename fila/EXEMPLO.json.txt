@@ -1,0 +1,19 @@
+Cada post da fila é um arquivo .json nesta pasta. O Claude cria esses arquivos
+toda semana, só com os posts que você aprovou. Exemplo de carrossel:
+
+{
+  "id": "2026-12-07-sinais-veterinario",
+  "publish_at": "2026-12-07T12:00:00-03:00",
+  "type": "carousel",
+  "caption": "Seu pet não fala quando está com dor. Mas ele mostra. ...",
+  "media": [
+    {"url": "https://link-de-exportacao-do-canva/01.png", "file": "01.png"},
+    {"url": "https://link-de-exportacao-do-canva/02.png", "file": "02.png"}
+  ]
+}
+
+Tipos aceitos:
+  image     1 imagem (.png ou .jpg)
+  carousel  de 2 a 20 imagens ou vídeos
+  reels     1 vídeo (.mp4 ou .mov); "cover" opcional com a capa
+  story     1 imagem ou 1 vídeo, sem legenda e sem figurinhas

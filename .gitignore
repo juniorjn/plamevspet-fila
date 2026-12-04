@@ -1,0 +1,3 @@
+config.env
+*.part
+__pycache__/

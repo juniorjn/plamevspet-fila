@@ -1,0 +1,10 @@
+[Unit]
+Description=Roda o publicador a cada 2 minutos
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
