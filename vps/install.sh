@@ -22,8 +22,11 @@ timedatectl set-timezone America/Sao_Paulo
 
 echo "==> Pacotes"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -q
-apt-get install -y -q python3 git caddy ufw unattended-upgrades curl
+# Numa VPS nova, as atualizações automáticas costumam estar rodando: espera até 20 min.
+APT="apt-get -o DPkg::Lock::Timeout=1200"
+echo "    (se as atualizações automáticas estiverem rodando, aguardo elas terminarem)"
+$APT update -q
+$APT install -y -q python3 git caddy ufw unattended-upgrades curl
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
 echo "==> Usuário de serviço 'fila'"
