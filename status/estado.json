@@ -1,1 +1,14 @@
-{"atualizado_em": null, "posts": []}
+{
+  "atualizado_em": "2026-12-07T19:13:39.558964-03:00",
+  "posts": [
+    {
+      "id": "teste-envio-2026-12-07",
+      "tipo": "image",
+      "agendado_para": "2027-06-01T12:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    }
+  ]
+}
