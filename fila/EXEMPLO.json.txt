@@ -15,5 +15,26 @@ toda semana, só com os posts que você aprovou. Exemplo de carrossel:
 Tipos aceitos:
   image     1 imagem (.png ou .jpg)
   carousel  de 2 a 20 imagens ou vídeos
-  reels     1 vídeo (.mp4 ou .mov); "cover" opcional com a capa
+  reels     1 vídeo (.mp4 ou .mov); "cover" opcional com a capa;
+            "audio" opcional com uma música de fundo (veja abaixo)
   story     1 imagem ou 1 vídeo, sem legenda e sem figurinhas
+
+Reels com música de fundo: acrescente "audio" com a faixa (.mp3, .m4a, .aac ou .wav).
+A VPS baixa a faixa e, com o ffmpeg, junta ao vídeo: mesmo corte do vídeo, volume
+baixo (-20 LUFS; para outro volume, ponha "lufs": -18 dentro de "audio"), fade no
+começo e no fim, vídeo sem recodificar. O post só fica "pronto" depois disso, e um
+Reels com "audio" nunca sai sem a música: se a mistura falhar, ele fica "pendente"
+com o erro no estado.json. Para sair sem música, apague o "audio" do arquivo.
+
+{
+  "id": "2026-12-08-comidas-da-ceia",
+  "publish_at": "2026-12-08T19:00:00-03:00",
+  "type": "reels",
+  "caption": "A ceia é para a gente. ...",
+  "media": [{"url": "file:///opt/fila/repo/midia/2026-12-08-comidas-da-ceia/video.mp4", "file": "video.mp4"}],
+  "cover": {"url": "file:///opt/fila/repo/midia/2026-12-08-comidas-da-ceia/capa.jpg", "file": "capa.jpg"},
+  "audio": {"url": "https://link-da-faixa-no-magnific.mp3", "file": "musica.mp3"}
+}
+
+Trocar a faixa (outra "url") ou apagar o "audio" de um post já pronto faz a VPS
+preparar o vídeo de novo, desde que seja antes do horário.

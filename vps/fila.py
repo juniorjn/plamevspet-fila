@@ -4,7 +4,8 @@ Publicador da fila do Instagram @plamevspet.
 
 Roda na VPS a cada 2 minutos (systemd timer). A cada rodada:
   1. atualiza o repositório da fila (git pull);
-  2. baixa as mídias dos posts novos para a pasta servida pelo Caddy;
+  2. baixa as mídias dos posts novos para a pasta servida pelo Caddy e, nos
+     Reels com "audio", junta a música ao vídeo com o ffmpeg;
   3. publica, pela API oficial do Instagram, os posts cujo horário chegou;
   4. grava o resultado em status/ e envia de volta para o GitHub;
   5. manda alerta no celular (ntfy) quando algo falha.
@@ -15,7 +16,7 @@ Comandos:
   fila.py status         mostra a fila e o estado de cada post
   fila.py testar-alerta  manda um alerta de teste para o celular
 
-Só usa a biblioteca padrão do Python 3.
+Só usa a biblioteca padrão do Python 3 (e o ffmpeg, para Reels com música).
 """
 
 import datetime as dt
@@ -24,6 +25,7 @@ import json
 import os
 import pathlib
 import secrets
+import shutil
 import subprocess
 import sys
 import time
@@ -51,10 +53,14 @@ MAX_ATTEMPTS = int(os.environ.get("TENTATIVAS_MAXIMAS", "3"))
 POLL_SECONDS = int(os.environ.get("INTERVALO_STATUS_SEGUNDOS", "10"))
 POLL_LIMIT_SECONDS = int(os.environ.get("LIMITE_STATUS_SEGUNDOS", "900"))
 GIT_ENABLED = os.environ.get("GIT_ATIVO", "1") == "1"
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+FFPROBE = os.environ.get("FFPROBE", "ffprobe")
+MUSIC_LUFS = float(os.environ.get("MUSICA_LUFS", "-20"))
 
 QUEUE_SUBDIR = "fila"
 STATUS_SUBDIR = "status"
 VIDEO_EXT = {".mp4", ".mov"}
+AUDIO_EXT = {".mp3", ".m4a", ".aac", ".wav"}
 TYPES = {"image", "carousel", "reels", "story"}
 
 
@@ -192,6 +198,19 @@ def validate(item):
             raise ValueError(f"nome de arquivo inválido: {m['file']}")
     if item["type"] == "reels" and not is_video(item["media"][0]["file"]):
         raise ValueError("Reels precisa de um vídeo .mp4 ou .mov")
+    if item.get("audio") is not None:
+        a = item["audio"]
+        if item["type"] != "reels":
+            raise ValueError("audio só vale para Reels")
+        if not isinstance(a, dict) or "url" not in a or "file" not in a:
+            raise ValueError("audio precisa de url e file")
+        if "/" in a["file"] or a["file"].startswith("."):
+            raise ValueError(f"nome de arquivo inválido: {a['file']}")
+        if pathlib.Path(a["file"]).suffix.lower() not in AUDIO_EXT:
+            raise ValueError("audio precisa ser .mp3, .m4a, .aac ou .wav")
+        if a["file"] in {m["file"] for m in item["media"]} | (
+                {item["cover"]["file"]} if item.get("cover") else set()):
+            raise ValueError("audio precisa de um nome de arquivo próprio")
     dt.datetime.fromisoformat(item["publish_at"])
 
 
@@ -211,20 +230,110 @@ def download_media(item, st):
     folder.mkdir(parents=True, exist_ok=True)
     medias = item["media"] + ([item["cover"]] if item.get("cover") else [])
     for m in medias:
-        dest = folder / m["file"]
-        if dest.exists() and dest.stat().st_size > 0:
-            continue
-        tmp = dest.with_suffix(dest.suffix + ".part")
-        req = urllib.request.Request(m["url"], headers={"User-Agent": "fila-plamevspet/1.0"})
-        with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
-            while chunk := r.read(1 << 16):
-                f.write(chunk)
-        if tmp.stat().st_size == 0:
-            tmp.unlink()
-            raise RuntimeError(f"download vazio: {m['file']}")
-        tmp.replace(dest)
-        dest.chmod(0o644)
+        fetch(m["url"], folder / m["file"])
     folder.chmod(0o755)
+
+
+def fetch(url, dest):
+    """Baixa url para dest, a menos que dest já exista."""
+    if dest.exists() and dest.stat().st_size > 0:
+        return
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "fila-plamevspet/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+        while chunk := r.read(1 << 16):
+            f.write(chunk)
+    if tmp.stat().st_size == 0:
+        tmp.unlink()
+        raise RuntimeError(f"download vazio: {dest.name}")
+    tmp.replace(dest)
+    dest.chmod(0o644)
+
+
+# ---------------------------------------------------------------- música nos Reels
+
+def has_ffmpeg():
+    return bool(shutil.which(FFMPEG) and shutil.which(FFPROBE))
+
+
+def needs_mix(item, st):
+    """True quando o vídeo que vai sair não bate com o "audio" pedido no .json."""
+    a = item.get("audio")
+    if a:
+        return st.get("audio_de") != a["url"] or not st.get("video_final")
+    return bool(st.get("video_final"))
+
+
+def probe(path):
+    out = subprocess.run([FFPROBE, "-v", "error", "-show_entries",
+                          "format=duration:stream=codec_type", "-of", "json", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    info = json.loads(out)
+    kinds = {s.get("codec_type") for s in info.get("streams", [])}
+    return float(info["format"]["duration"]), "audio" in kinds, "video" in kinds
+
+
+def mix_audio(item, st):
+    """Junta a música ao vídeo: mesmo corte, volume baixo, fade no começo e no fim.
+
+    O vídeo não é recodificado. O original fica intacto; o resultado vai para
+    <nome>-musica.mp4 e é ele que sai no Instagram.
+    """
+    folder = MEDIA_DIR / st["pasta"]
+    a = item["audio"]
+    video = folder / item["media"][0]["file"]
+    if not has_ffmpeg():
+        raise RuntimeError("ffmpeg não está instalado na VPS: rode apt-get install -y ffmpeg")
+    music = folder / a["file"]
+    if st.get("audio_de") != a["url"] and music.exists():
+        music.unlink()  # trocaram a faixa: baixa de novo
+    fetch(a["url"], music)
+    dur, video_has_audio, _ = probe(video)
+    _, music_has_audio, _ = probe(music)
+    if not music_has_audio:
+        raise RuntimeError(f"o arquivo {a['file']} não tem áudio")
+    lufs = float(a.get("lufs", MUSIC_LUFS))
+    fade_out = max(dur - 1.5, 0)
+    fmt = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
+    music_chain = (f"[1:a]{fmt},apad,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,"
+                   f"loudnorm=I={lufs:g}:TP=-2:LRA=11,aresample=48000,"
+                   f"afade=t=in:st=0:d=0.3,afade=t=out:st={fade_out:.3f}:d=1.5")
+    if video_has_audio:
+        graph = (f"{music_chain}[m];[0:a]{fmt}[o];"
+                 f"[o][m]amix=inputs=2:duration=first:normalize=0[a]")
+    else:
+        graph = f"{music_chain}[a]"
+    out = folder / f"{video.stem}-musica.mp4"
+    tmp = folder / f"{video.stem}-musica.part.mp4"
+    cmd = [FFMPEG, "-v", "error", "-y", "-i", str(video), "-i", str(music),
+           "-filter_complex", graph, "-map", "0:v:0", "-map", "[a]",
+           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+           "-t", f"{dur:.3f}", "-movflags", "+faststart", str(tmp)]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"ffmpeg falhou: {res.stderr.strip()[-300:]}")
+    out_dur, out_audio, out_video = probe(tmp)
+    if not (out_audio and out_video and abs(out_dur - dur) < 0.5):
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"vídeo com música saiu errado ({out_dur:.1f}s, original {dur:.1f}s)")
+    tmp.replace(out)
+    out.chmod(0o644)
+    st["video_final"] = out.name
+    st["audio_de"] = a["url"]
+
+
+def prepare(item, st):
+    """Baixa as mídias e, se for o caso, junta a música. Só então o post fica pronto."""
+    download_media(item, st)
+    if item.get("audio"):
+        try:
+            mix_audio(item, st)
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(f"música: {e}") from e
+    else:
+        st.pop("video_final", None)
+        st.pop("audio_de", None)
 
 
 def public_url(st, filename):
@@ -299,7 +408,8 @@ def create_container(item, st):
         res = api("POST", me, {"media_type": "CAROUSEL", "children": ",".join(children),
                                "caption": caption})
     elif t == "reels":
-        p = {"media_type": "REELS", "video_url": public_url(st, item["media"][0]["file"]),
+        video_file = st.get("video_final") or item["media"][0]["file"]
+        p = {"media_type": "REELS", "video_url": public_url(st, video_file),
              "caption": caption, "share_to_feed": "true"}
         if item.get("cover"):
             p["cover_url"] = public_url(st, item["cover"]["file"])
@@ -333,19 +443,37 @@ def publish(item, st, state):
 
 # ---------------------------------------------------------------- rodada
 
-def write_status(state, items, events):
-    sdir = REPO_DIR / STATUS_SUBDIR
-    sdir.mkdir(parents=True, exist_ok=True)
+def status_summary(state, items):
     resumo = []
     for item in sorted(items, key=lambda i: i["_quando"]):
         st = state["posts"].get(item["id"], {})
-        resumo.append({
+        row = {
             "id": item["id"], "tipo": item["type"], "agendado_para": item["publish_at"],
             "status": st.get("status", "pendente"), "media_id": st.get("media_id"),
             "publicado_em": st.get("publicado_em"), "erro": st.get("erro"),
-        })
+        }
+        if item.get("audio"):
+            row["musica"] = bool(st.get("video_final")) and st.get("audio_de") == item["audio"]["url"]
+        resumo.append(row)
+    return {"ffmpeg": has_ffmpeg(), "posts": resumo}
+
+
+def status_changed(state, items):
+    """Compara o resumo com o estado.json do repositório (ignora o horário)."""
+    path = REPO_DIR / STATUS_SUBDIR / "estado.json"
+    try:
+        old = json.loads(path.read_text("utf-8"))
+    except Exception:  # noqa: BLE001
+        return True
+    old.pop("atualizado_em", None)
+    return old != status_summary(state, items)
+
+
+def write_status(state, items, events):
+    sdir = REPO_DIR / STATUS_SUBDIR
+    sdir.mkdir(parents=True, exist_ok=True)
     (sdir / "estado.json").write_text(
-        json.dumps({"atualizado_em": now().isoformat(), "posts": resumo},
+        json.dumps({"atualizado_em": now().isoformat(), **status_summary(state, items)},
                    ensure_ascii=False, indent=2), "utf-8")
     if events:
         with open(sdir / "registro.jsonl", "a", encoding="utf-8") as f:
@@ -371,27 +499,35 @@ def tick():
         if st["status"] in ("publicado", "perdido", "falhou"):
             continue
 
-        # 1. baixa as mídias assim que o post entra na fila
+        # 1. baixa as mídias assim que o post entra na fila (e junta a música, se houver).
+        #    Se o "audio" do .json mudou depois de pronto, prepara de novo.
+        if st["status"] == "pronto" and needs_mix(item, st):
+            st["status"] = "pendente"
+            changed = True
         if st["status"] == "pendente":
             try:
-                download_media(item, st)
+                prepare(item, st)
                 st["status"] = "pronto"
+                st.pop("erro", None)
                 changed = True
-                log(f"mídias baixadas: {item['id']}")
+                log(f"mídias prontas: {item['id']}" + (" (com música)" if item.get("audio") else ""))
             except Exception as e:  # noqa: BLE001
-                st["erro"] = f"download: {e}"
+                msg = str(e) if str(e).startswith("música:") else f"download: {e}"
+                if st.get("erro") != msg:
+                    changed = True
+                st["erro"] = msg
                 if now() - item["_quando"] > dt.timedelta(hours=MAX_LATE_H):
                     st["status"] = "perdido"
                     events.append({"em": now().isoformat(), "id": item["id"], "evento": "perdido"})
-                    alert(f"Post perdido: {item['id']}", f"A mídia nunca baixou: {e}")
+                    alert(f"Post perdido: {item['id']}", f"A mídia nunca ficou pronta: {msg}")
                     changed = True
                 elif now() >= item["_quando"] - dt.timedelta(hours=2):
-                    alert_once(state, f"download-{item['id']}", "Mídia não baixou",
-                               f"{item['id']} ({item['_quando']:%d/%m %H:%M}): {e}")
+                    alert_once(state, f"download-{item['id']}", "Mídia não ficou pronta",
+                               f"{item['id']} ({item['_quando']:%d/%m %H:%M}): {msg}")
                 continue
 
-        # 2. publica quando chega a hora
-        if now() < item["_quando"]:
+        # 2. publica quando chega a hora (nunca um Reels sem a música pedida)
+        if now() < item["_quando"] or needs_mix(item, st):
             continue
         late = now() - item["_quando"]
         if late > dt.timedelta(hours=MAX_LATE_H):
@@ -421,7 +557,7 @@ def tick():
         save_state(state)
 
     save_state(state)
-    if pulled and (changed or events or not (REPO_DIR / STATUS_SUBDIR / "estado.json").exists()):
+    if pulled and (changed or events or status_changed(state, items)):
         write_status(state, items, events)
         git_push_status(f"status: {now():%d/%m %H:%M}")
 
@@ -444,6 +580,8 @@ def saude():
         problems.append("não consegui atualizar o repositório da fila no GitHub")
     if not MEDIA_BASE_URL:
         problems.append("MEDIA_BASE_URL vazio")
+    if not has_ffmpeg():
+        log("ffmpeg não instalado: Reels com música não ficam prontos")
     items, _ = read_queue()
     upcoming = [i for i in items if now() <= i["_quando"] <= now() + dt.timedelta(days=2)]
     if not upcoming:

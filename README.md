@@ -82,6 +82,18 @@ O primeiro deve mostrar `conta OK: @plamevspet`. O segundo deve chegar no seu ce
 
 ---
 
+## Música de fundo nos Reels
+
+A VPS junta a música ao vídeo antes de publicar (campo `"audio"` do post; veja
+`fila/EXEMPLO.json.txt`). Para isso ela precisa do **ffmpeg**, instalado uma vez:
+
+```bash
+apt-get update -q && apt-get install -y -q ffmpeg
+```
+
+O `status/estado.json` mostra `"ffmpeg": true` quando ele está instalado, e cada
+Reels com música mostra `"musica": true` quando o vídeo com a faixa ficou pronto.
+
 ## No dia a dia
 
 Você não precisa fazer nada. Se quiser conferir:
@@ -99,6 +111,7 @@ Alertas que podem chegar no celular:
 | Post perdido | A VPS ficou fora do ar mais de 6 horas; o Claude reagenda |
 | Publicador precisa de atenção | Geralmente o token foi invalidado (senha trocada, acesso removido); gere outro |
 | Fila sem atualizar | A VPS perdeu acesso ao GitHub; confira a chave de implantação |
+| Mídia não ficou pronta | Um link expirou ou a música não entrou no vídeo (por exemplo, falta o ffmpeg); avise o Claude |
 
 ## Limitações
 
