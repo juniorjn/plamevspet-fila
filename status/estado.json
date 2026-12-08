@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-07T21:59:04.364228-03:00",
+  "atualizado_em": "2026-12-07T22:01:32.216544-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -9,7 +9,8 @@
       "status": "pronto",
       "media_id": null,
       "publicado_em": null,
-      "erro": null
+      "erro": null,
+      "musica": true
     },
     {
       "id": "2026-12-09-quanto-custa-emergencia",
@@ -27,7 +28,8 @@
       "status": "pronto",
       "media_id": null,
       "publicado_em": null,
-      "erro": null
+      "erro": null,
+      "musica": true
     },
     {
       "id": "2026-12-11-oferta-dezembro",
@@ -45,7 +47,8 @@
       "status": "pronto",
       "media_id": null,
       "publicado_em": null,
-      "erro": null
+      "erro": null,
+      "musica": true
     },
     {
       "id": "2026-12-13-mitos-e-verdades",
