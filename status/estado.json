@@ -1,14 +1,14 @@
 {
-  "atualizado_em": "2026-12-07T22:01:32.216544-03:00",
+  "atualizado_em": "2026-12-08T19:02:43.092712-03:00",
   "ffmpeg": true,
   "posts": [
     {
       "id": "2026-12-08-comidas-da-ceia",
       "tipo": "reels",
       "agendado_para": "2026-12-08T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "17956504449311331",
+      "publicado_em": "2026-12-08T19:02:43.086964-03:00",
       "erro": null,
       "musica": true
     },
