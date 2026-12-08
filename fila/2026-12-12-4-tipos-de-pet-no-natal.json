@@ -12,5 +12,9 @@
   "cover": {
     "url": "file:///opt/fila/repo/midia/2026-12-12-4-tipos-de-pet-no-natal/capa.jpg",
     "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6293198374/a36874c6-931f-448c-899b-1698ff46282a.mp3?token=exp=1797033600~hmac=cf5326bdf112bb9efb55ef97a6c71a8ca3d17d9fb6cc8a9d51800bef132a92e0",
+    "file": "musica.mp3"
   }
 }

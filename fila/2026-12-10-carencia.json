@@ -12,5 +12,9 @@
   "cover": {
     "url": "file:///opt/fila/repo/midia/2026-12-10-carencia/capa.jpg",
     "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6293198437/a36874c3-b163-440a-a475-7266ab28647f.mp3?token=exp=1797033600~hmac=6e26013975c2655173001d8f10be9415a98facb00d14a31fdfef9ab6d3757f9d",
+    "file": "musica.mp3"
   }
 }

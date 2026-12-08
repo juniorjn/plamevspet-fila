@@ -12,5 +12,9 @@
   "cover": {
     "url": "file:///opt/fila/repo/midia/2026-12-08-comidas-da-ceia/capa.jpg",
     "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6293197880/a36874c1-67fc-41b0-80ff-93f62b004426.mp3?token=exp=1797033600~hmac=ba80170570167d3c439a704f43d1f82568ace0e1d1a0cb133698628e9e550f59",
+    "file": "musica.mp3"
   }
 }
