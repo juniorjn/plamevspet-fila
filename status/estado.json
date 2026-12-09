@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-08T19:02:43.092712-03:00",
+  "atualizado_em": "2026-12-09T12:01:47.270992-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -16,9 +16,9 @@
       "id": "2026-12-09-quanto-custa-emergencia",
       "tipo": "carousel",
       "agendado_para": "2026-12-09T12:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18147629452621677",
+      "publicado_em": "2026-12-09T12:01:47.191871-03:00",
       "erro": null
     },
     {
