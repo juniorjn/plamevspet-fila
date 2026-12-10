@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-09T12:01:47.270992-03:00",
+  "atualizado_em": "2026-12-10T16:01:34.611765-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -54,6 +54,72 @@
       "id": "2026-12-13-mitos-e-verdades",
       "tipo": "carousel",
       "agendado_para": "2026-12-13T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2026-12-14-vacinas-do-filhote",
+      "tipo": "carousel",
+      "agendado_para": "2026-12-14T12:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2026-12-15-checklist-viagem",
+      "tipo": "reels",
+      "agendado_para": "2026-12-15T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null,
+      "musica": true
+    },
+    {
+      "id": "2026-12-16-plano-ou-particular",
+      "tipo": "carousel",
+      "agendado_para": "2026-12-16T12:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2026-12-17-como-usar-o-plano",
+      "tipo": "reels",
+      "agendado_para": "2026-12-17T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null,
+      "musica": true
+    },
+    {
+      "id": "2026-12-18-presente-de-natal",
+      "tipo": "image",
+      "agendado_para": "2026-12-18T18:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2026-12-19-pov-arvore-de-natal",
+      "tipo": "reels",
+      "agendado_para": "2026-12-19T11:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null,
+      "musica": true
+    },
+    {
+      "id": "2026-12-20-mitos-e-verdades-2",
+      "tipo": "carousel",
+      "agendado_para": "2026-12-20T19:00:00-03:00",
       "status": "pronto",
       "media_id": null,
       "publicado_em": null,
