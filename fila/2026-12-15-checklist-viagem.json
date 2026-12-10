@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-checklist-viagem",
+  "publish_at": "2026-12-15T19:00:00-03:00",
+  "type": "reels",
+  "caption": "Vai viajar nas férias com o pet? Antes da mala, faz este checklist. ✈️🐾\n\n✅ Vacinas em dia e carteirinha de vacinação na bolsa.\n✅ Antipulgas e carrapaticida aplicados antes de sair, como o veterinário indicar.\n✅ Plaquinha na coleira com o seu telefone atualizado.\n✅ Água, a ração de sempre e os remédios de uso contínuo.\n✅ Contato de uma clínica veterinária perto do destino.\n✅ Regras do transporte conferidas: caixa, atestado e o que mais a empresa pedir.\n\nDúvida sobre a saúde do pet antes da viagem? Fale com o veterinário.\n\nSalva e manda para quem vai viajar com o pet.\n\n#viajarcompet #ferias #saudepet #tutordepet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-15-checklist-viagem/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-15-checklist-viagem/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6329918869/a36dcfe2-cbda-4772-9a59-6439dd611e55.mp3?token=exp=1797292800~hmac=2688d4ce76350abcc4fb3c4b64da4404f0a2d803981d64cc875c23bb1e360325",
+    "file": "musica.mp3"
+  }
+}

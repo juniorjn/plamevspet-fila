@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-17-como-usar-o-plano",
+  "publish_at": "2026-12-17T19:00:00-03:00",
+  "type": "reels",
+  "caption": "Fez o plano do seu pet e não sabe por onde começar? É mais simples do que parece. 🐾\n\n1. Acesse o seu aplicativo Plamev.\n2. Faça o ID Pet para concluir a ativação do cadastro e gerar a carteirinha do seu pet.\n3. Busque as clínicas credenciadas com o seu consultor ou no aplicativo.\n4. Na hora da consulta, apresente a carteirinha virtual no app da Plamev.\n\nFicou com dúvida ou quer proteger o seu pet também? Chama a gente no WhatsApp, o link está na bio.\n\n#planodesaudepet #tutordepet #saudepet #planopet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-17-como-usar-o-plano/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-17-como-usar-o-plano/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6329919425/a36dcfe6-07d5-4e00-8001-e75fd667f953.mp3?token=exp=1797292800~hmac=20bd65ee2678286a6a33714e21be79a9300bd23801caffb1ac533ac3c1fdef39",
+    "file": "musica.mp3"
+  }
+}
