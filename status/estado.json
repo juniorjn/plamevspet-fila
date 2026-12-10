@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T16:34:17.977797-03:00",
+  "atualizado_em": "2026-12-10T19:01:31.654528-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -34,9 +34,9 @@
       "id": "2026-12-10-carencia",
       "tipo": "reels",
       "agendado_para": "2026-12-10T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18479028595187752",
+      "publicado_em": "2026-12-10T19:01:31.629188-03:00",
       "erro": null,
       "musica": true
     },
