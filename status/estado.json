@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T16:01:34.611765-03:00",
+  "atualizado_em": "2026-12-10T16:26:56.270852-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -19,6 +19,15 @@
       "status": "publicado",
       "media_id": "18147629452621677",
       "publicado_em": "2026-12-09T12:01:47.191871-03:00",
+      "erro": null
+    },
+    {
+      "id": "2026-12-10-dia-direitos-dos-pets",
+      "tipo": "reels",
+      "agendado_para": "2026-12-10T16:33:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
       "erro": null
     },
     {
