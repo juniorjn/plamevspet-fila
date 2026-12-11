@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T19:01:31.654528-03:00",
+  "atualizado_em": "2026-12-11T18:01:03.993430-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -44,9 +44,9 @@
       "id": "2026-12-11-oferta-dezembro",
       "tipo": "image",
       "agendado_para": "2026-12-11T18:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18434537014150664",
+      "publicado_em": "2026-12-11T18:01:03.989811-03:00",
       "erro": null
     },
     {
