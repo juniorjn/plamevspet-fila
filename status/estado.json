@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11T18:01:03.993430-03:00",
+  "atualizado_em": "2026-12-12T11:01:20.613198-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -53,9 +53,9 @@
       "id": "2026-12-12-4-tipos-de-pet-no-natal",
       "tipo": "reels",
       "agendado_para": "2026-12-12T11:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "17982344295158736",
+      "publicado_em": "2026-12-12T11:01:20.609301-03:00",
       "erro": null,
       "musica": true
     },
