@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-13T19:02:10.002982-03:00",
+  "atualizado_em": "2026-12-14T12:03:09.891940-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -72,9 +72,9 @@
       "id": "2026-12-14-vacinas-do-filhote",
       "tipo": "carousel",
       "agendado_para": "2026-12-14T12:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18358375894267681",
+      "publicado_em": "2026-12-14T12:03:09.744879-03:00",
       "erro": null
     },
     {
