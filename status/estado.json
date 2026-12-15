@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-14T12:03:09.891940-03:00",
+  "atualizado_em": "2026-12-15T19:02:19.301223-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -81,9 +81,9 @@
       "id": "2026-12-15-checklist-viagem",
       "tipo": "reels",
       "agendado_para": "2026-12-15T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18344363131279692",
+      "publicado_em": "2026-12-15T19:02:19.283029-03:00",
       "erro": null,
       "musica": true
     },
