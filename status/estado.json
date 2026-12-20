@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-19T11:03:09.014233-03:00",
+  "atualizado_em": "2026-12-20T19:01:44.436317-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -129,9 +129,9 @@
       "id": "2026-12-20-mitos-e-verdades-2",
       "tipo": "carousel",
       "agendado_para": "2026-12-20T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "17980696131179426",
+      "publicado_em": "2026-12-20T19:01:44.434144-03:00",
       "erro": null
     }
   ]
