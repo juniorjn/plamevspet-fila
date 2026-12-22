@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-22T14:19:16.387173-03:00",
+  "atualizado_em": "2026-12-22T19:00:59.991307-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -147,9 +147,9 @@
       "id": "2026-12-22-ceia-pode-nao-pode",
       "tipo": "reels",
       "agendado_para": "2026-12-22T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18123952310055524",
+      "publicado_em": "2026-12-22T19:00:59.971138-03:00",
       "erro": null,
       "musica": true
     },
