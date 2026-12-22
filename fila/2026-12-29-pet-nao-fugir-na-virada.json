@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-29-pet-nao-fugir-na-virada",
+  "publish_at": "2026-12-29T19:00:00-03:00",
+  "type": "reels",
+  "caption": "No Ano Novo, muitos pets fogem assustados com os fogos. Quatro cuidados simples evitam o susto. 🎆🐾\n\n✅ Coleira bem ajustada e plaquinha com o seu telefone atualizado.\n✅ Portões, janelas e telas fechados antes de os fogos começarem.\n✅ Pet dentro de casa: nada de quintal ou corrente na hora dos fogos.\n✅ Uma foto recente dele no celular, para espalhar o aviso rápido se ele escapar.\n\nSe o seu pet tem muito medo de barulho, converse com o veterinário antes da virada.\n\nSalva e manda pra quem tem pet.\n\n#anonovo #petseguro #medodefogos #tutordepet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-29-pet-nao-fugir-na-virada/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-29-pet-nao-fugir-na-virada/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6351342218/a3728098-6a80-4428-956a-f86470cb5017.mp3?token=exp=1798329600~hmac=cb3e1cf08999ac35da97e8f035d32bccef750b27cfa6e3d475df00e3462ebc45",
+    "file": "musica.mp3"
+  }
+}
