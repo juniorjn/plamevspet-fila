@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-22T12:02:30.692773-03:00",
+  "atualizado_em": "2026-12-22T14:19:16.387173-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -260,6 +260,69 @@
       "id": "2027-01-03-como-contratar",
       "tipo": "carousel",
       "agendado_para": "2027-01-03T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-04-asfalto-quente",
+      "tipo": "carousel",
+      "agendado_para": "2027-01-04T12:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-05-praia-ou-piscina",
+      "tipo": "reels",
+      "agendado_para": "2027-01-05T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-06-janeiro-das-contas",
+      "tipo": "carousel",
+      "agendado_para": "2027-01-06T12:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-07-plano-cobre-vacina",
+      "tipo": "reels",
+      "agendado_para": "2027-01-07T19:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-08-ferias-sem-susto",
+      "tipo": "image",
+      "agendado_para": "2027-01-08T18:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-09-pov-mala",
+      "tipo": "reels",
+      "agendado_para": "2027-01-09T11:00:00-03:00",
+      "status": "pronto",
+      "media_id": null,
+      "publicado_em": null,
+      "erro": null
+    },
+    {
+      "id": "2027-01-10-mitos-do-calor",
+      "tipo": "carousel",
+      "agendado_para": "2027-01-10T19:00:00-03:00",
       "status": "pronto",
       "media_id": null,
       "publicado_em": null,
