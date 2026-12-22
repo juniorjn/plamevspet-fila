@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-25-presentes-que-o-pet-quer",
+  "publish_at": "2026-12-25T18:00:00-03:00",
+  "type": "reels",
+  "caption": "O que o seu pet quer ganhar de Natal? Spoiler: não precisa de embrulho. 🎁🐾\n\n1. Uma caixa de papelão (sem fitas e grampos).\n2. Colo e tempo junto.\n3. Um passeio a mais, nas horas mais frescas.\n4. Saúde em dia, com um check-up no veterinário.\n\nO melhor presente é você. Feliz Natal da equipe Plamev!\n\nE aí, qual desses o seu pet escolheria? Conta nos comentários.\n\n#natalcompet #presentepet #tutordepet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-25-presentes-que-o-pet-quer/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-25-presentes-que-o-pet-quer/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6351390851/a372876e-f228-445f-8d6e-4adc90aeaead.mp3?token=exp=1798329600~hmac=8b27b8843c99d7f25b49b60c0cb1fc8ac2047e596b868015080052291cc9927b",
+    "file": "musica.mp3"
+  }
+}

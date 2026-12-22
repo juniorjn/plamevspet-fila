@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-26-dia-26-com-pet",
+  "publish_at": "2026-12-26T11:00:00-03:00",
+  "type": "reels",
+  "caption": "26 de dezembro na casa de quem tem pet: inspeção completa dos presentes e um dia inteiro de descanso. 😴🎁\n\nAgora, a parte séria: as sobras da ceia com osso e o saco de lixo chamam a atenção de qualquer focinho. Guarde as sobras bem fechadas e deixe o lixo onde o pet não alcança.\n\nComeu algo estranho? Procure o veterinário.\n\nMarca aqui quem tem um pet assim em casa!\n\n#humorpet #natalcompet #tutordepet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-26-dia-26-com-pet/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-26-dia-26-com-pet/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6351390866/a372877b-afb0-4842-814a-6a62b6c1e22f.mp3?token=exp=1798329600~hmac=3da5f8a8fb5a0528e51f8a402baed3fecf949871b63bcd69b25de5f4b5a944b4",
+    "file": "musica.mp3"
+  }
+}

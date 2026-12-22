@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-22-ceia-pode-nao-pode",
+  "publish_at": "2026-12-22T19:00:00-03:00",
+  "type": "reels",
+  "caption": "Ceia de Natal: o seu pet pode provar alguma coisa? Pode, com cuidado. 🎄🐶\n\n✅ Cenoura sem tempero, crua ou cozida, em pedacinhos.\n✅ Frango cozido sem pele, osso ou tempero, e arroz sem sal.\n✅ Maçã sem miolo e sem sementes.\n❌ Chocolate, uva e doces.\n❌ Ossos, temperos, cebola, alho, pele e gordura.\n\nE sempre em pouquinho. Pet com dieta especial? Pergunte ao veterinário antes.\n\nSalva e manda para quem vai receber a família com pet em casa.\n\n#natalcompet #ceiadenatal #saudepet #tutordepet #plamev",
+  "media": [
+    {
+      "url": "file:///opt/fila/repo/midia/2026-12-22-ceia-pode-nao-pode/video.mp4",
+      "file": "video.mp4"
+    }
+  ],
+  "cover": {
+    "url": "file:///opt/fila/repo/midia/2026-12-22-ceia-pode-nao-pode/capa.jpg",
+    "file": "capa.jpg"
+  },
+  "audio": {
+    "url": "https://pikaso.cdnpk.net/private/production/6351390415/a372876c-4e98-4889-b144-e43f3e163b16.mp3?token=exp=1798329600~hmac=81c51d8b6331464f254abc9098d4e78f5544549085a38677393751045f2d66ab",
+    "file": "musica.mp3"
+  }
+}
