@@ -15,3 +15,4 @@
 {"em": "2026-12-22T12:02:30.688697-03:00", "id": "2026-12-22-fogos-no-reveillon", "evento": "publicado", "media_id": "17887347429534364"}
 {"em": "2026-12-22T19:00:59.971167-03:00", "id": "2026-12-22-ceia-pode-nao-pode", "evento": "publicado", "media_id": "18123952310055524"}
 {"em": "2026-12-23T12:00:56.640337-03:00", "id": "2026-12-23-pet-idoso-check-up", "evento": "erro", "erro": "HTTP 400: Não foi possível obter a mídia deste URI: https://177-153-71-221.sslip.io/2026-12-23-pet-idoso-check-up-25b20ba81a2d/04.jpg.Verifique a seção de limitações no nosso documento de desenvolvimento para mais informações: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating"}
+{"em": "2026-12-23T12:04:06.809730-03:00", "id": "2026-12-23-pet-idoso-check-up", "evento": "publicado", "media_id": "18135430084877007"}

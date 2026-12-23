@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T12:00:56.642793-03:00",
+  "atualizado_em": "2026-12-23T12:04:06.813167-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -157,10 +157,10 @@
       "id": "2026-12-23-pet-idoso-check-up",
       "tipo": "carousel",
       "agendado_para": "2026-12-23T12:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
-      "erro": "HTTP 400: Não foi possível obter a mídia deste URI: https://177-153-71-221.sslip.io/2026-12-23-pet-idoso-check-up-25b20ba81a2d/04.jpg.Verifique a seção de limitações no nosso documento de desenvolvimento para mais informações: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating"
+      "status": "publicado",
+      "media_id": "18135430084877007",
+      "publicado_em": "2026-12-23T12:04:06.809698-03:00",
+      "erro": null
     },
     {
       "id": "2026-12-24-feliz-natal",
