@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T12:04:06.813167-03:00",
+  "atualizado_em": "2026-12-24T11:01:40.538418-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -166,9 +166,9 @@
       "id": "2026-12-24-feliz-natal",
       "tipo": "image",
       "agendado_para": "2026-12-24T11:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18118651274237045",
+      "publicado_em": "2026-12-24T11:01:40.532105-03:00",
       "erro": null
     },
     {
