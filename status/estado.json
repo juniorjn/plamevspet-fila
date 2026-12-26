@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T18:01:16.023620-03:00",
+  "atualizado_em": "2026-12-26T11:01:56.225390-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -185,9 +185,9 @@
       "id": "2026-12-26-dia-26-com-pet",
       "tipo": "reels",
       "agendado_para": "2026-12-26T11:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "17878169619640175",
+      "publicado_em": "2026-12-26T11:01:56.203140-03:00",
       "erro": null,
       "musica": true
     },
