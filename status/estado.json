@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-26T11:01:56.225390-03:00",
+  "atualizado_em": "2026-12-27T19:03:05.848795-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -195,9 +195,9 @@
       "id": "2026-12-27-duvidas-sobre-o-plano",
       "tipo": "carousel",
       "agendado_para": "2026-12-27T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18277087996307355",
+      "publicado_em": "2026-12-27T19:03:05.846633-03:00",
       "erro": null
     },
     {
