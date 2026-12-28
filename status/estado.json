@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-27T19:03:05.848795-03:00",
+  "atualizado_em": "2026-12-28T12:02:39.377712-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -204,9 +204,9 @@
       "id": "2026-12-28-medo-de-fogos",
       "tipo": "carousel",
       "agendado_para": "2026-12-28T12:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18139589449684525",
+      "publicado_em": "2026-12-28T12:02:39.375249-03:00",
       "erro": null
     },
     {
