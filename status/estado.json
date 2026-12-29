@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T12:02:39.377712-03:00",
+  "atualizado_em": "2026-12-29T19:00:58.055865-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -213,9 +213,9 @@
       "id": "2026-12-29-pet-nao-fugir-na-virada",
       "tipo": "reels",
       "agendado_para": "2026-12-29T19:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18234982774334972",
+      "publicado_em": "2026-12-29T19:00:58.048899-03:00",
       "erro": null,
       "musica": true
     },
