@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T12:03:47.552490-03:00",
+  "atualizado_em": "2026-12-31T11:01:43.969013-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -232,9 +232,9 @@
       "id": "2026-12-31-feliz-ano-novo",
       "tipo": "image",
       "agendado_para": "2026-12-31T11:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "17962681347316183",
+      "publicado_em": "2026-12-31T11:01:43.966886-03:00",
       "erro": null
     },
     {
