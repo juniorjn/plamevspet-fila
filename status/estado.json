@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T11:01:43.969013-03:00",
+  "atualizado_em": "2027-01-01T18:02:24.814643-03:00",
   "ffmpeg": true,
   "posts": [
     {
@@ -241,9 +241,9 @@
       "id": "2027-01-01-2027-comecou",
       "tipo": "image",
       "agendado_para": "2027-01-01T18:00:00-03:00",
-      "status": "pronto",
-      "media_id": null,
-      "publicado_em": null,
+      "status": "publicado",
+      "media_id": "18359417794285489",
+      "publicado_em": "2027-01-01T18:02:24.812383-03:00",
       "erro": null
     },
     {
